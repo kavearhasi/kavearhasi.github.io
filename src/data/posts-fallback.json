@@ -1,0 +1,13 @@
+[
+ {"title":"Same Swift Code, Different Binary: What Xcode, the iOS SDK, and iOS Actually Do","url":"https://dev.to/kavearhasi_viswanathan/same-swift-code-different-binary-what-xcode-the-ios-sdk-and-ios-actually-do-5b42","date":"2026-10-03","tags":["ios","swift"],"minutes":6},
+ {"title":"StateFlow vs. SharedFlow: Thinking in \"State\" vs. \"Event\"","url":"https://dev.to/kavearhasi_viswanathan/stateflow-vs-sharedflow-thinking-in-state-vs-event-2jdb","date":"2025-10-25","tags":["android","kotlin"],"minutes":7},
+ {"title":"Battle-Tested Coroutines: Advanced Tactics & Common Traps","url":"https://dev.to/kavearhasi_viswanathan/battle-tested-coroutines-advanced-tactics-common-traps-31e9","date":"2025-10-11","tags":["kotlin","android"],"minutes":6},
+ {"title":"The Compiler's Secret: How Coroutines Actually Work","url":"https://dev.to/kavearhasi_viswanathan/the-compilers-secret-how-coroutines-actually-work-1a62","date":"2025-10-06","tags":["kotlin","android"],"minutes":5},
+ {"title":"From Callback Hell to Coroutines: An Evolutionary History of Android Concurrency","url":"https://dev.to/kavearhasi_viswanathan/from-callback-hell-to-coroutines-an-evolutionary-history-of-android-concurrency-55kj","date":"2025-10-04","tags":["androiddev","kotlin"],"minutes":5},
+ {"title":"Your Sealed Class Cookbook: 3 Production-Ready Android Recipes","url":"https://dev.to/kavearhasi_viswanathan/your-sealed-class-cookbook-3-production-ready-android-recipes-2l3o","date":"2025-09-30","tags":["android","kotlin"],"minutes":4},
+ {"title":"Kotlin's Sealed Interfaces: Smashing the Inheritance Wall","url":"https://dev.to/kavearhasi_viswanathan/kotlins-sealed-interfaces-smashing-the-inheritance-wall-4n0n","date":"2025-09-28","tags":["android","kotlin"],"minutes":2},
+ {"title":"Kotlin's Toolbox: Sealed Class vs. Enum vs. Abstract Class","url":"https://dev.to/kavearhasi_viswanathan/kotlins-toolbox-sealed-class-vs-enum-vs-abstract-class-53k5","date":"2025-09-25","tags":["android","kotlin"],"minutes":4},
+ {"title":"The Compiler's Magic Trick That Makes Your Code Crash-Proof","url":"https://dev.to/kavearhasi_viswanathan/the-compilers-magic-trick-that-makes-your-code-crash-proof-fg5","date":"2025-09-23","tags":["kotlin"],"minutes":4},
+ {"title":"Your Code is a Minefield: Let's Talk About Kotlin's Sealed Classes","url":"https://dev.to/kavearhasi_viswanathan/your-code-is-a-minefield-lets-talk-about-kotlins-sealed-classes-4ng6","date":"2025-09-22","tags":["kotlin","android"],"minutes":4},
+ {"title":"How Kotlin's Core Principles Elevate Developer Experience and App Quality","url":"https://dev.to/kavearhasi_viswanathan/how-kotlins-core-principles-elevate-developer-experience-and-app-quality-128l","date":"2025-09-10","tags":["android","kotlin"],"minutes":2}
+]

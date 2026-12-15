@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import { profile, work, projects, stack, timeline } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const latest = posts.slice(0, 5);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const title = `${profile.name} · ${profile.role}`;
+const description =
+  'Software developer building native apps in Swift and Kotlin. Work, projects and writing by Kavearhasi Viswanathan.';
+const fmt = (d: string) =>
+  new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
+const tag = (p: { tags: string[] }) => (p.tags.find((t) => ['ios', 'swift', 'kotlin', 'android'].includes(t)) || p.tags[0] || 'post');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  url: canonical,
+  sameAs: Object.values(profile.links),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <span class="dim">~/{profile.handle}</span>
+        <ul>
+          <li><a href="#work">work</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#writing">writing</a></li>
+          <li><a href="#about">about</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+
+      <main id="main" class="stack">
+        <section class="hero" aria-labelledby="name">
+          <p class="prompt muted">whoami</p>
+          <h1 id="name">{profile.name}<span class="cursor" aria-hidden="true">_</span></h1>
+          <p class="lead">{profile.intro}</p>
+          <p class="muted">{profile.location} · {profile.availability}</p>
+        </section>
+
+        <section id="work" aria-labelledby="work-h">
+          <h2 id="work-h" class="prompt">ls work/</h2>
+          <ul class="list">
+            {work.map((w) => (
+              <li>
+                <div class="head"><span class="name">{w.slug}/</span><span class="dim">{w.stack} · {w.status}</span></div>
+                <p class="muted">{w.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-h">
+          <h2 id="projects-h" class="prompt">ls projects/</h2>
+          <ul class="list">
+            {projects.map((p) => (
+              <li>
+                <a class="row" href={p.url} rel="noopener">
+                  <span class="name">{p.slug}/</span><span class="dim">{p.stack}</span>
+                </a>
+                <p class="muted">{p.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="stack-h">
+          <h2 id="stack-h" class="prompt">cat stack.txt</h2>
+          <dl class="grid">
+            {stack.map(([k, v]) => (
+              <div><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="writing" aria-labelledby="writing-h">
+          <h2 id="writing-h" class="prompt">ls writing/ | head -{latest.length}</h2>
+          <ul class="list">
+            {latest.map((p) => (
+              <li>
+                <a class="row" href={p.url} rel="noopener">
+                  <span>{p.title}</span><span class="dim">{tag(p)} · {fmt(p.date)} · {p.minutes} min</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p><a href={profile.links.devto} rel="noopener">all {posts.length} posts on dev.to →</a></p>
+        </section>
+
+        <section id="about" aria-labelledby="about-h">
+          <h2 id="about-h" class="prompt">cat about.md</h2>
+          <ul class="list">
+            {timeline.map(([what, when]) => (
+              <li><div class="head"><span>{what}</span><span class="dim">{when}</span></div></li>
+            ))}
+          </ul>
+          <p class="muted lead">I write long posts on the parts of the stack most people skip. Operating systems and networks are next.</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-h">
+          <h2 id="contact-h" class="prompt">contact --open</h2>
+          <div class="cta">
+            <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.links.github} rel="noopener">github</a>
+            <a href={profile.links.linkedin} rel="noopener">linkedin</a>
+            <a href={profile.links.devto} rel="noopener">dev.to</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>built with astro</span>
+      </footer>
+    </div>
+  </body>
+</html>
