@@ -11,8 +11,8 @@ const title = `${profile.name} · ${profile.role}`;
 const description =
   'Software developer building native apps in Swift and Kotlin. Work, projects and writing by Kavearhasi Viswanathan.';
 const fmt = (d: string) =>
-  new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).toLowerCase();
-const tag = (p: { tags: string[] }) => (p.tags.find((t) => ['ios', 'swift', 'kotlin', 'android'].includes(t)) || p.tags[0] || 'post');
+  new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const [before, after] = profile.headline.split(profile.highlight);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -22,6 +22,7 @@ const jsonLd = {
   url: canonical,
   sameAs: Object.values(profile.links),
 };
+const label = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 <!doctype html>
 <html lang="en">
@@ -39,103 +40,145 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="wrap">
       <nav class="nav" aria-label="Main">
-        <span class="dim">~/{profile.handle}</span>
+        <a class="id" href="#main">
+          <svg viewBox="0 0 512 512" width="28" height="28" role="img" aria-label="Kave"><rect width="512" height="512" rx="96" fill="#EF5F18"/><defs><clipPath id="km"><rect x="128" y="64" width="256" height="384"/></clipPath></defs><g clip-path="url(#km)" fill="none" stroke="#141210" stroke-width="59"><rect x="128" y="64" width="64" height="384" fill="#141210" stroke="none"/><path d="M192 256 L448 0"/><path d="M192 256 L448 512"/></g></svg>
+          <span>kave <span class="muted">/ {profile.name.toLowerCase()}</span></span>
+        </a>
         <ul>
           <li><a href="#work">work</a></li>
-          <li><a href="#projects">projects</a></li>
           <li><a href="#writing">writing</a></li>
           <li><a href="#about">about</a></li>
           <li><a href="#contact">contact</a></li>
         </ul>
       </nav>
 
-      <main id="main" class="stack">
-        <section class="hero" aria-labelledby="name">
-          <p class="prompt muted">whoami</p>
-          <h1 id="name">{profile.name}<span class="cursor" aria-hidden="true">_</span></h1>
-          <p class="lead">{profile.intro}</p>
-          <p class="muted">{profile.location} · {profile.availability}</p>
+      <main id="main">
+        <section class="hero" aria-labelledby="hl">
+          <div>
+            <span class="label">§00 / {profile.role}</span>
+            <h1 id="hl">{before}<em>{profile.highlight}</em>{after}</h1>
+            <p class="lead">{profile.intro}</p>
+            <div class="actions">
+              <a class="btn primary" href="#work">See my work</a>
+              <a class="btn ghost" href={profile.links.devto}>Read the blog</a>
+            </div>
+          </div>
+          <dl class="meta">
+            <div><dt class="label">Based</dt><dd>{profile.location}</dd></div>
+            <div><dt class="label">Now</dt><dd>{profile.now}</dd></div>
+            <div><dt class="label">Open to</dt><dd>Remote work</dd></div>
+            <div><dt class="label">Writes</dt><dd>dev.to, {posts.length} posts</dd></div>
+          </dl>
         </section>
 
-        <section id="work" aria-labelledby="work-h">
-          <h2 id="work-h" class="prompt">ls work/</h2>
-          <ul class="list">
-            {work.map((w) => (
-              <li>
-                <div class="head"><span class="name">{w.slug}/</span><span class="dim">{w.stack} · {w.status}</span></div>
-                <p class="muted">{w.summary}</p>
-              </li>
+        <section class="sec" id="work" aria-labelledby="work-h">
+          <header class="sec-head"><div class="num">01</div><h2 id="work-h">Selected work</h2><p class="label">Client names left out on purpose</p></header>
+          <div>
+            {work.map((w, i) => (
+              <article class="spec" data-r style={`--i:${i}`}>
+                <div class="spec-top"><h3>{w.title}</h3><span class="status">✓ {label(w.status)}</span></div>
+                <p>{w.summary}</p>
+                {'image' in w && w.image && <img class="shot" src={`${base}/${w.image}`} alt={w.imageAlt ?? ''} loading="lazy" decoding="async" />}
+                <dl class="fields">
+                  <div><dt class="label">Area</dt><dd>{w.area}</dd></div>
+                  <div><dt class="label">Stack</dt><dd>{w.stack}</dd></div>
+                  <div><dt class="label">Role</dt><dd>{w.role}</dd></div>
+                </dl>
+              </article>
             ))}
-          </ul>
-        </section>
-
-        <section id="projects" aria-labelledby="projects-h">
-          <h2 id="projects-h" class="prompt">ls projects/</h2>
-          <ul class="list">
-            {projects.map((p) => (
-              <li>
-                <a class="row" href={p.url} rel="noopener">
-                  <span class="name">{p.slug}/</span><span class="dim">{p.stack}</span>
+            <p class="label sub">Open source</p>
+            <div class="tiles">
+              {projects.map((p, i) => (
+                <a class="tile" href={p.url} data-r style={`--i:${i}`}>
+                  <b>{p.name}</b><span class="stack-l">{p.stack}</span><p>{p.summary}</p>
                 </a>
-                <p class="muted">{p.summary}</p>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section aria-labelledby="stack-h">
-          <h2 id="stack-h" class="prompt">cat stack.txt</h2>
-          <dl class="grid">
-            {stack.map(([k, v]) => (
-              <div><dt>{k}</dt><dd>{v}</dd></div>
+        <section class="sec" aria-labelledby="stack-h">
+          <header class="sec-head"><div class="num">02</div><h2 id="stack-h">Stack</h2></header>
+          <dl class="stackgrid">
+            {stack.map(([k, v], i) => (
+              <div data-r style={`--i:${i % 2}`}><dt class="label">{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
         </section>
 
-        <section id="writing" aria-labelledby="writing-h">
-          <h2 id="writing-h" class="prompt">ls writing/ | head -{latest.length}</h2>
-          <ul class="list">
-            {latest.map((p) => (
-              <li>
-                <a class="row" href={p.url} rel="noopener">
-                  <span>{p.title}</span><span class="dim">{tag(p)} · {fmt(p.date)} · {p.minutes} min</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p><a href={profile.links.devto} rel="noopener">all {posts.length} posts on dev.to →</a></p>
+        <section class="sec" id="writing" aria-labelledby="writing-h">
+          <header class="sec-head"><div class="num">03</div><h2 id="writing-h">Writing</h2><p class="label">From dev.to</p></header>
+          <div>
+            <ul class="posts">
+              {latest.map((p, i) => (
+                <li data-r style={`--i:${i}`}><a href={p.url}><span class="t">{p.title}</span><span class="d">{fmt(p.date)}</span></a></li>
+              ))}
+            </ul>
+            <a class="more" href={profile.links.devto}>All {posts.length} posts on dev.to →</a>
+          </div>
         </section>
 
-        <section id="about" aria-labelledby="about-h">
-          <h2 id="about-h" class="prompt">cat about.md</h2>
-          <ul class="list">
-            {timeline.map(([what, when]) => (
-              <li><div class="head"><span>{what}</span><span class="dim">{when}</span></div></li>
+        <section class="sec" id="about" aria-labelledby="about-h">
+          <header class="sec-head"><div class="num">04</div><h2 id="about-h">About</h2></header>
+          <ol class="timeline">
+            {timeline.map(([role, when], i) => (
+              <li data-r style={`--i:${i}`}><span>{role}</span><span class="d">{when}</span></li>
             ))}
-          </ul>
-          <p class="muted lead">I write long posts on the parts of the stack most people skip. Operating systems and networks are next.</p>
+          </ol>
         </section>
 
-        <section id="contact" aria-labelledby="contact-h">
-          <h2 id="contact-h" class="prompt">contact --open</h2>
-          <div class="cta">
+        <section class="sec contact" id="contact" aria-labelledby="contact-h">
+          <header class="sec-head"><div class="num">05</div><h2 id="contact-h">Contact</h2></header>
+          <div data-r>
+            <h3>Have a problem worth solving? Let's talk.</h3>
             <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.links.github} rel="noopener">github</a>
-            <a href={profile.links.linkedin} rel="noopener">linkedin</a>
-            <a href={profile.links.devto} rel="noopener">dev.to</a>
+            <div class="socials">
+              <a href={profile.links.github}>GitHub</a>
+              <a href={profile.links.linkedin}>LinkedIn</a>
+              <a href={profile.links.devto}>dev.to</a>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer>
+      <footer class="foot">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>built with astro</span>
+        <span>Built with Astro · no tracking</span>
       </footer>
     </div>
+
+    <script is:inline>
+      (() => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const els = document.querySelectorAll('[data-r]');
+        if (reduce || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+        els.forEach((e) => io.observe(e));
+        // Headline decodes from symbols into words once on load.
+        const h = document.getElementById('hl');
+        const nodes = [];
+        const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+        let n; while ((n = w.nextNode())) nodes.push([n, n.textContent]);
+        const g = '!<>-_/[]{}=+*^?#01';
+        const total = nodes.reduce((s, [, t]) => s + t.length, 0);
+        const start = performance.now();
+        const step = (t) => {
+          const p = Math.min(1, (t - start) / 700);
+          let c = 0;
+          nodes.forEach(([node, txt]) => {
+            node.textContent = txt.split('').map((ch, i) => (ch === ' ' || p >= (c + i) / total ? ch : g[(Math.random() * g.length) | 0])).join('');
+            c += txt.length;
+          });
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })();
+    </script>
   </body>
 </html>

@@ -6,8 +6,11 @@ export const profile = {
   role: 'Software developer',
   location: 'Tamil Nadu, India',
   availability: 'open to remote',
+  headline: 'I build software that holds up under the hood.',
+  highlight: 'under the hood',
   intro:
-    'Software developer. Two years building native apps in Swift and Kotlin, from device connections to the API layer. I like knowing what the compiler and the OS do with my code.',
+    'Software developer working in Swift and Kotlin: device connections, app architecture, concurrency, and the API layer behind it. I write about what the compiler and the OS actually do.',
+  now: 'Mobile application developer',
   email: 'kavearhasiv@gmail.com',
   links: {
     github: 'https://github.com/kavearhasi',
@@ -17,9 +20,14 @@ export const profile = {
 };
 
 // Client work: no client or app names, by Kave's rule.
+// To show a screenshot, put the file in public/work/ and add to an item:
+//   image: 'work/camera.webp', imageAlt: 'Live preview screen'
 export const work = [
   {
     slug: 'action-camera-integration',
+    title: 'Action camera, live in an iOS app',
+    area: 'Device',
+    role: 'Built the feature',
     stack: 'Swift · SwiftUI',
     status: 'built, awaiting release',
     summary:
@@ -27,6 +35,9 @@ export const work = [
   },
   {
     slug: 'live-ios-app',
+    title: 'Keeping a live iOS app moving',
+    area: 'Product',
+    role: '1 of 2 iOS developers',
     stack: 'Swift · SwiftUI',
     status: 'ongoing',
     summary:
@@ -34,6 +45,9 @@ export const work = [
   },
   {
     slug: 'ride-booking-app',
+    title: 'One ride app, built natively twice',
+    area: 'Cross-platform',
+    role: 'Solo build',
     stack: 'SwiftUI → Jetpack Compose',
     status: 'not released',
     summary:
@@ -45,18 +59,21 @@ export const work = [
 export const projects = [
   {
     slug: 'gridify',
+    name: 'Gridify',
     stack: 'Kotlin · Android',
     summary: 'A native Android Sudoku app with real-time validation that works offline.',
     url: 'https://github.com/kavearhasi/Gridify',
   },
   {
     slug: 'ancestral-archives',
+    name: 'AncestralArchives',
     stack: 'PHP · Laravel · MySQL',
     summary: 'A web platform for preserving and sharing endangered indigenous cultures.',
     url: 'https://github.com/kavearhasi/AncestralArchives',
   },
   {
     slug: 'inventory-management',
+    name: 'Inventory Management',
     stack: 'Python · Flask · MySQL',
     summary: 'Tracks product movements, quantities and locations, with reports.',
     url: 'https://github.com/kavearhasi/Inventory-Management',
