@@ -61,7 +61,7 @@ const label = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
       <main id="main">
         <section class="hero" aria-labelledby="hl">
           <div>
-            <span class="label">§00 / {profile.role}</span>
+            <span class="label">00 / {profile.role}</span>
             <h1 id="hl">{before}<em>{profile.highlight}</em>{after}</h1>
             <p class="lead">{profile.intro}</p>
             <div class="actions">
@@ -78,7 +78,7 @@ const label = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
         </section>
 
         <section class="sec" id="work" aria-labelledby="work-h">
-          <header class="sec-head"><div class="num">01</div><h2 id="work-h">Selected work</h2><p class="label">Client names left out on purpose</p></header>
+          <header class="sec-head"><div class="num">01</div><h2 id="work-h">Selected work</h2></header>
           <div>
             {work.map((w, i) => (
               <article class="spec" data-r style={`--i:${i}`}>
